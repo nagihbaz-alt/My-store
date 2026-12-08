@@ -10,50 +10,75 @@
       margin: 0;
       background: #0f172a;
       color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #38bdf8;
+    }
+    header p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
     }
     .card {
-      max-width: 520px;
-      width: 100%;
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
     }
     .badge {
       display: inline-block;
-      background: #0ea5e9;
+      background: #0284c7;
       color: #fff;
       font-size: 12px;
       font-weight: bold;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      width: fit-content;
     }
-    h1 { margin: 0 0 10px; font-size: 24px; }
-    p.desc { color: #cbd5e1; line-height: 1.7; margin: 0 0 20px; }
-    .features {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 22px;
-      color: #e2e8f0;
-      line-height: 1.8;
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
     }
-    .price-row {
+    .desc {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 16px;
+    }
+    .price-box {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
-      padding-top: 8px;
+      padding: 12px 0;
       border-top: 1px solid #334155;
+      margin-bottom: 14px;
     }
-    .price { font-size: 26px; font-weight: bold; color: #38bdf8; }
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
     .btn {
       display: block;
       width: 100%;
@@ -61,43 +86,82 @@
       background: #16a34a;
       color: #fff;
       text-decoration: none;
-      padding: 14px;
+      padding: 12px;
       border-radius: 10px;
-      font-size: 17px;
+      font-size: 15px;
       font-weight: bold;
+      transition: background 0.2s;
     }
     .btn:hover { background: #15803d; }
-    .note {
-      margin-top: 14px;
-      font-size: 12px;
-      color: #94a3b8;
+    footer {
       text-align: center;
-      line-height: 1.6;
+      margin-top: 36px;
+      color: #64748b;
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">إصدار 1.0 • تسليم رقمي</span>
-    <h1>اسم البرنامج هنا</h1>
-    <p class="desc">
-      اكتب هنا وصفاً مختصراً وواضحاً لبرنامجك وما يقدمه للمستخدم وأنظمة التشغيل التي يعمل عليها.
-    </p>
-    <div class="features">
-      • ميزة أساسية أولى للبرنامج<br />
-      • ميزة أساسية ثانية للبرنامج<br />
-      • ملف جاهز للتحميل بعد إتمام الدفع
-    </div>
-    <div class="price-row">
-      <span>السعر</span>
-      <span class="price">15 USDT</span>
-    </div>
-    <a class="btn" href="https://example.com/pay" target="_blank" rel="noopener">
-      شراء عبر باينانس / USDT
-    </a>
-    <div class="note">
-      بعد إتمام الدفع، ستصلك تعليمات التحميل أو مفتاح التفعيل.
-    </div>
+  <div class="container">
+    <header>
+      <h1>متجر البرامج والأدوات</h1>
+      <p>اختر البرنامج المطلوب، وأتمم الدفع عبر باينانس / USDT ليظهر لك رابط التحميل المباشر فوراً</p>
+    </header>
+
+    <div class="grid" id="programs-list"></div>
+
+    <footer>
+      يتم توجيهك تلقائياً إلى رابط التحميل المباشر فور تأكيد عملية الدفع
+    </footer>
   </div>
+
+  <script>
+    // أضف برامجك هنا بسهولة (انسخ أي كتلة وكررها لبرنامج جديد)
+    const programs = [
+      {
+        version: "إصدار 1.0 • ويندوز",
+        name: "البرنامج الأول",
+        description: "وصف مختصر لما يقدمه البرنامج الأول وكيفية الاستفادة منه.",
+        price: "10 USDT",
+        payUrl: "https://example.com/pay-program-1" // ضع هنا رابط الدفع الخاص بالبرنامج الأول
+      },
+      {
+        version: "إصدار 2.1 • ويندوز",
+        name: "البرنامج الثاني",
+        description: "وصف مختصر لما يقدمه البرنامج الثاني وميزاته الأساسية.",
+        price: "20 USDT",
+        payUrl: "https://example.com/pay-program-2" // ضع هنا رابط الدفع الخاص بالبرنامج الثاني
+      },
+      {
+        version: "إصدار 1.5 • أندرويد / PC",
+        name: "البرنامج الثالث",
+        description: "وصف مختصر للبرنامج الثالث ومتطلبات التشغيل.",
+        price: "15 USDT",
+        payUrl: "https://example.com/pay-program-3" // ضع هنا رابط الدفع الخاص بالبرنامج الثالث
+      }
+    ];
+
+    const container = document.getElementById("programs-list");
+    programs.forEach(prog => {
+      container.innerHTML += `
+        <div class="card">
+          <div>
+            <span class="badge">${prog.version}</span>
+            <h2>${prog.name}</h2>
+            <p class="desc">${prog.description}</p>
+          </div>
+          <div>
+            <div class="price-box">
+              <span>السعر</span>
+              <span class="price">${prog.price}</span>
+            </div>
+            <a class="btn" href="${prog.payUrl}" target="_blank" rel="noopener">
+              شراء وتحميل فوري (USDT / Binance)
+            </a>
+          </div>
+        </div>
+      `;
+    });
+  </script>
 </body>
 </html>
