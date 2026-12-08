@@ -5,163 +5,753 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>متجر البرامج الرقمية</title>
   <style>
+    /* =====================================================================
+       1. لوحة الألوان المخصصة (تُحدَّث تلقائياً من إعدادات التحكم في الأسفل)
+       ===================================================================== */
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-sub: #0f172a;
+      --border: #26334d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --btn-primary: #16a34a;
+      --btn-hover: #15803d;
+    }
+
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body {
       margin: 0;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 24px 16px;
+      background: var(--bg-main);
+      color: var(--text-main);
+      padding: 20px 14px 48px;
+      line-height: 1.6;
     }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    /* شريط علوي للإعلان أو التنبيه */
+    .top-banner {
+      background: linear-gradient(90deg, rgba(56,189,248,0.15), rgba(245,158,11,0.15));
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 22px;
     }
+
+    /* رأس المتجر */
     header {
       text-align: center;
-      margin-bottom: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+    }
+    .store-badge {
+      display: inline-block;
+      background: rgba(56,189,248,0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
     }
     header h1 {
       margin: 0 0 8px;
       font-size: 28px;
-      color: #38bdf8;
+      color: var(--text-main);
     }
     header p {
-      margin: 0;
-      color: #94a3b8;
+      margin: 0 auto 20px;
+      max-width: 640px;
+      color: var(--text-muted);
       font-size: 15px;
     }
+
+    /* عدادات المتجر (الزوار، البرامج، المبيعات) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-num {
+      display: block;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* شريط البحث والتصنيفات */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .filter-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+      font-weight: bold;
+      border-color: var(--accent);
+    }
+
+    /* شبكة البرامج */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
+      margin-bottom: 36px;
     }
     .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .badge {
-      display: inline-block;
-      background: #0284c7;
-      color: #fff;
+      background: rgba(56,189,248,0.16);
+      color: var(--accent);
       font-size: 12px;
       font-weight: bold;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
-      width: fit-content;
+    }
+    .sales-tag {
+      font-size: 12px;
+      color: var(--accent-2);
+      background: rgba(245,158,11,0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: bold;
     }
     .card h2 {
       margin: 0 0 8px;
       font-size: 20px;
     }
     .desc {
-      color: #cbd5e1;
+      color: var(--text-muted);
       font-size: 14px;
-      line-height: 1.6;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
+    }
+    .features-list {
+      background: var(--bg-sub);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+    .features-list div { margin-bottom: 4px; }
+    .features-list div:last-child { margin-bottom: 0; }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
     .price-box {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 0;
-      border-top: 1px solid #334155;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       margin-bottom: 14px;
     }
     .price {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: bold;
-      color: #38bdf8;
+      color: var(--accent);
     }
     .btn {
       display: block;
       width: 100%;
       text-align: center;
-      background: #16a34a;
+      background: var(--btn-primary);
       color: #fff;
+      border: none;
       text-decoration: none;
-      padding: 12px;
-      border-radius: 10px;
+      padding: 13px;
+      border-radius: 12px;
       font-size: 15px;
       font-weight: bold;
+      cursor: pointer;
       transition: background 0.2s;
     }
-    .btn:hover { background: #15803d; }
+    .btn:hover { background: var(--btn-hover); }
+
+    /* قسم الدفع المباشر ودعم المتجر (Binance QR & ID) */
+    .support-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 20px;
+      margin-bottom: 28px;
+    }
+    .support-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .support-header h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: var(--accent-2);
+    }
+    .support-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+    .qr-box {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      width: fit-content;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .qr-box img {
+      display: block;
+      width: 190px;
+      height: 190px;
+    }
+    .qr-caption {
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .wallet-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .copy-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .copy-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-value {
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* نافذة الدفع المنبثقة (Modal) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
     footer {
       text-align: center;
-      margin-top: 36px;
-      color: #64748b;
+      color: var(--text-muted);
       font-size: 13px;
     }
   </style>
 </head>
 <body>
+
   <div class="container">
+    <!-- شريط التنبيه العلوي -->
+    <div class="top-banner" id="top-banner"></div>
+
+    <!-- رأس المتجر والإحصائيات -->
     <header>
-      <h1>متجر البرامج والأدوات</h1>
-      <p>اختر البرنامج المطلوب، وأتمم الدفع عبر باينانس / USDT ليظهر لك رابط التحميل المباشر فوراً</p>
+      <span class="store-badge" id="store-badge"></span>
+      <h1 id="store-title"></h1>
+      <p id="store-subtitle"></p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-visitors">...</span>
+          <span class="stat-label">زيارات المتجر</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-programs">0</span>
+          <span class="stat-label">البرامج المتوفرة</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-sales">0</span>
+          <span class="stat-label">عمليات الشراء</span>
+        </div>
+      </div>
     </header>
 
-    <div class="grid" id="programs-list"></div>
+    <!-- البحث والتصنيف -->
+    <div class="controls-bar">
+      <input type="text" id="search-box" class="search-input" placeholder="ابحث عن اسم برنامج أو أداة..." />
+      <div class="filter-btns" id="filter-buttons"></div>
+    </div>
 
-    <footer>
-      يتم توجيهك تلقائياً إلى رابط التحميل المباشر فور تأكيد عملية الدفع
-    </footer>
+    <!-- شبكة البرامج -->
+    <div class="grid" id="programs-grid"></div>
+
+    <!-- قسم الدفع المباشر ودعم المتجر عبر باينانس -->
+    <section class="support-section" id="support-section">
+      <div class="support-header">
+        <h3 id="support-title"></h3>
+        <p id="support-desc"></p>
+      </div>
+      <div class="wallet-grid">
+        <div class="qr-box">
+          <img id="binance-qr-img" alt="Binance USDT TRC20 QR" />
+          <div class="qr-caption">امسح الرمز للدفع أو الدعم عبر USDT (TRC20)</div>
+        </div>
+        <div class="wallet-details">
+          <div class="copy-card">
+            <span class="copy-label">معرّف الدفع في باينانس (Binance Pay ID)</span>
+            <div class="copy-row">
+              <span class="copy-value" id="binance-pay-id"></span>
+              <button class="copy-btn" onclick="copyText('binance-pay-id', this)">نسخ ID</button>
+            </div>
+          </div>
+          <div class="copy-card">
+            <span class="copy-label">عنوان محفظة USDT — شبكة Tron (TRC20)</span>
+            <div class="copy-row">
+              <span class="copy-value" id="binance-trc20"></span>
+              <button class="copy-btn" onclick="copyText('binance-trc20', this)">نسخ العنوان</button>
+            </div>
+          </div>
+          <div class="copy-card" style="font-size: 12px; color: var(--text-muted);">
+            ⚠️ تنبيه مهم: عند التحويل عبر الشبكة، تأكد من اختيار <strong>Tron (TRC20)</strong> حصراً لضمان وصول المبلغ إلى المحفظة.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="store-footer"></footer>
+  </div>
+
+  <!-- نافذة إتمام الشراء المباشر -->
+  <div class="modal-overlay" id="buy-modal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeModal()">✕</button>
+      <h3 id="modal-prog-name" style="margin-top:0; color: var(--accent);"></h3>
+      <p style="font-size: 14px; color: var(--text-muted);">
+        المبلغ المطلوب: <strong id="modal-prog-price" style="color: var(--accent-2); font-size: 18px;"></strong>
+      </p>
+      <div class="qr-box" style="margin-bottom: 14px;">
+        <img id="modal-qr-img" alt="QR" style="width: 150px; height: 150px;" />
+        <div class="qr-caption">USDT — Tron (TRC20)</div>
+      </div>
+      <div class="copy-card" style="margin-bottom: 10px;">
+        <span class="copy-label">Binance Pay ID (تحويل داخلي مجاني بدون رسوم)</span>
+        <div class="copy-row">
+          <span class="copy-value" id="modal-pay-id"></span>
+          <button class="copy-btn" onclick="copyText('modal-pay-id', this)">نسخ</button>
+        </div>
+      </div>
+      <div class="copy-card" style="margin-bottom: 14px;">
+        <span class="copy-label">عنوان USDT (TRC20)</span>
+        <div class="copy-row">
+          <span class="copy-value" id="modal-trc20"></span>
+          <button class="copy-btn" onclick="copyText('modal-trc20', this)">نسخ</button>
+        </div>
+      </div>
+      <a id="modal-confirm-link" class="btn" href="#" target="_blank" rel="noopener">
+        إرسال إثبات الدفع واستلام رابط التحميل
+      </a>
+    </div>
   </div>
 
   <script>
-    // أضف برامجك هنا بسهولة (انسخ أي كتلة وكررها لبرنامج جديد)
-    const programs = [
+    /* =====================================================================
+       2. لوحة التحكم الكاملة في المتجر (عدّل كل خصائص موقعك من هنا بسهولة)
+       ===================================================================== */
+    const STORE_CONFIG = {
+      // --- بيانات المتجر الأساسية ---
+      badge: "متجر رقمي رسمي • تسليم فوري",
+      title: "متجر البرامج والأدوات الاحترافية",
+      subtitle: "برامج وأدوات مختارة بعناية. ادفع بسهولة عبر Binance Pay أو USDT (TRC20) واحصل على رابط التحميل المباشر.",
+      topBanner: "⚡ الدفع متاح عبر Binance Pay (بدون عمولة) أو شبكة Tron (TRC20)",
+      footerText: "© 2026 جميع الحقوق محفوظة — متجر البرامج الرقمية",
+
+      // --- اختيار ثيم الألوان الجاهز: "dark_blue" | "emerald" | "royal_purple" | "gold_dark" ---
+      theme: "dark_blue",
+
+      // --- أو تخصيص ألوانك يدوياً (فعّل customColors: true لتطبيقها) ---
+      useCustomColors: false,
+      customColors: {
+        bgMain: "#0b1120",
+        bgCard: "#131c31",
+        accent: "#38bdf8",
+        btnPrimary: "#16a34a"
+      },
+
+      // --- إعدادات عداد الزوار والمبيعات ---
+      baseVisitorsOffset: 120, // رقم ابتدائي يضاف لعداد الزوار الحقيقي
+      visitorCounterNamespace: "nagihbaz-alt-store", // معرّف عداد الزوار التلقائي
+
+      // --- بيانات محفظتك على باينانس وقسم الدعم ---
+      showSupportSection: true, // اجعلها false لإخفاء قسم الدعم
+      supportTitle: "ادعم تطوير المتجر أو ادفع مباشرة عبر Binance",
+      supportDesc: "يمكنك مسح رمز QR أدناه أو نسخ معرّف Binance Pay لإرسال دعم للمتجر أو تسديد قيمة أي برنامج.",
+      binancePayId: "1299054544",
+      binanceTrc20Address: "TPWEKFQo6EZP36fy9pWuya8RG43v8cwyHK",
+
+      // --- رابط التواصل بعد الدفع اليدوي (تيليجرام أو واتساب أو بريد) ---
+      // مثال تيليجرام: "https://t.me/username?text="
+      // مثال واتساب: "https://wa.me/963900000000?text="
+      proofContactPrefix: "https://t.me/share/url?url=تم_التحويل_لشراء_"
+    };
+
+    /* =====================================================================
+       3. قائمة البرامج (أضف أو عدّل برامجك وأسعارها وعداد شرائها هنا)
+       ===================================================================== */
+    const PROGRAMS = [
       {
-        version: "إصدار 1.0 • ويندوز",
+        id: "prog-1",
+        category: "ويندوز",
+        version: "إصدار 1.0 • Windows",
         name: "البرنامج الأول",
-        description: "وصف مختصر لما يقدمه البرنامج الأول وكيفية الاستفادة منه.",
+        description: "وصف مختصر يوضح فائدة البرنامج وكيف يحل مشكلة للمستخدم.",
+        features: [
+          "واجهة سهلة وسريعة العمل",
+          "تفعيل دائم على الجهاز",
+          "تحديثات مجانية"
+        ],
+        size: "24 MB",
+        salesCount: 14, // عداد مرات شراء هذا البرنامج
         price: "10 USDT",
-        payUrl: "https://example.com/pay-program-1" // ضع هنا رابط الدفع الخاص بالبرنامج الأول
+        // إذا كان لديك رابط دفع آلي (مثل Cryptomus أو NOWPayments) ضعه هنا ليفتح تلقائياً،
+        // وإذا تركته فارغاً "" ستفتح نافذة الدفع المباشر عبر محفظتك في باينانس
+        autoPayUrl: ""
       },
       {
-        version: "إصدار 2.1 • ويندوز",
+        id: "prog-2",
+        category: "ويندوز",
+        version: "إصدار 2.3 • Windows",
         name: "البرنامج الثاني",
-        description: "وصف مختصر لما يقدمه البرنامج الثاني وميزاته الأساسية.",
+        description: "أداة متقدمة لزيادة الإنتاجية وتنظيم المهام اليومية باحترافية.",
+        features: [
+          "يعمل بدون إنترنت",
+          "استهلاك منخفض لموارد الجهاز",
+          "دعم فني مباشر"
+        ],
+        size: "45 MB",
+        salesCount: 9,
         price: "20 USDT",
-        payUrl: "https://example.com/pay-program-2" // ضع هنا رابط الدفع الخاص بالبرنامج الثاني
+        autoPayUrl: ""
       },
       {
-        version: "إصدار 1.5 • أندرويد / PC",
-        name: "البرنامج الثالث",
-        description: "وصف مختصر للبرنامج الثالث ومتطلبات التشغيل.",
+        id: "prog-3",
+        category: "أندرويد",
+        version: "إصدار 1.4 • Android",
+        name: "التطبيق الثالث",
+        description: "تطبيق عملي للهواتف الذكية بميزات حصرية وسرعة أداء عالية.",
+        features: [
+          "متوافق مع جميع إصدارات أندرويد",
+          "بدون إعلانات نهائياً",
+          "ملف APK نظيف ومفحوص"
+        ],
+        size: "18 MB",
+        salesCount: 21,
         price: "15 USDT",
-        payUrl: "https://example.com/pay-program-3" // ضع هنا رابط الدفع الخاص بالبرنامج الثالث
+        autoPayUrl: ""
       }
     ];
 
-    const container = document.getElementById("programs-list");
-    programs.forEach(prog => {
-      container.innerHTML += `
-        <div class="card">
+    /* =====================================================================
+       4. محرك تشغيل المتجر (لا تحتاج لتعديله إلا عند التطوير المتقدم)
+       ===================================================================== */
+    const THEMES = {
+      dark_blue: { bgMain: "#0b1120", bgCard: "#131c31", accent: "#38bdf8", btnPrimary: "#16a34a" },
+      emerald:   { bgMain: "#061412", bgCard: "#0d2420", accent: "#34d399", btnPrimary: "#059669" },
+      royal_purple: { bgMain: "#120c24", bgCard: "#1d1538", accent: "#c084fc", btnPrimary: "#7c3aed" },
+      gold_dark: { bgMain: "#12100c", bgCard: "#1e1b14", accent: "#fbbf24", btnPrimary: "#d97706" }
+    };
+
+    function applyTheme() {
+      const selected = STORE_CONFIG.useCustomColors
+        ? STORE_CONFIG.customColors
+        : (THEMES[STORE_CONFIG.theme] || THEMES.dark_blue);
+
+      const root = document.documentElement.style;
+      root.setProperty("--bg-main", selected.bgMain);
+      root.setProperty("--bg-card", selected.bgCard);
+      root.setProperty("--accent", selected.accent);
+      root.setProperty("--btn-primary", selected.btnPrimary);
+    }
+
+    function initHeaderAndWallet() {
+      document.title = STORE_CONFIG.title;
+      document.getElementById("top-banner").textContent = STORE_CONFIG.topBanner;
+      document.getElementById("store-badge").textContent = STORE_CONFIG.badge;
+      document.getElementById("store-title").textContent = STORE_CONFIG.title;
+      document.getElementById("store-subtitle").textContent = STORE_CONFIG.subtitle;
+      document.getElementById("store-footer").textContent = STORE_CONFIG.footerText;
+
+      // حساب إجمالي البرامج والمبيعات
+      document.getElementById("stat-programs").textContent = PROGRAMS.length;
+      const totalSales = PROGRAMS.reduce((sum, p) => sum + (Number(p.salesCount) || 0), 0);
+      document.getElementById("stat-sales").textContent = totalSales;
+
+      // توليد QR تلقائي لعنوان TRC20 الخاص بك
+      const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" +
+                    encodeURIComponent(STORE_CONFIG.binanceTrc20Address);
+
+      if (STORE_CONFIG.showSupportSection) {
+        document.getElementById("support-title").textContent = STORE_CONFIG.supportTitle;
+        document.getElementById("support-desc").textContent = STORE_CONFIG.supportDesc;
+        document.getElementById("binance-pay-id").textContent = STORE_CONFIG.binancePayId;
+        document.getElementById("binance-trc20").textContent = STORE_CONFIG.binanceTrc20Address;
+        document.getElementById("binance-qr-img").src = qrUrl;
+      } else {
+        document.getElementById("support-section").style.display = "none";
+      }
+
+      document.getElementById("modal-qr-img").src = qrUrl;
+      document.getElementById("modal-pay-id").textContent = STORE_CONFIG.binancePayId;
+      document.getElementById("modal-trc20").textContent = STORE_CONFIG.binanceTrc20Address;
+    }
+
+    // عداد الزوار الحقيقي مع احتياطي محلي
+    async function loadVisitorCounter() {
+      const el = document.getElementById("stat-visitors");
+      try {
+        const res = await fetch(`https://api.counterapi.dev/v1/${STORE_CONFIG.visitorCounterNamespace}/visits/up`);
+        const data = await res.json();
+        const count = (data && data.count ? Number(data.count) : 1) + STORE_CONFIG.baseVisitorsOffset;
+        el.textContent = count;
+      } catch (e) {
+        let localVisits = Number(localStorage.getItem("local_store_visits") || 0) + 1;
+        localStorage.setItem("local_store_visits", localVisits);
+        el.textContent = localVisits + STORE_CONFIG.baseVisitorsOffset;
+      }
+    }
+
+    let currentCategory = "الكل";
+
+    function renderFilters() {
+      const categories = ["الكل", ...new Set(PROGRAMS.map(p => p.category))];
+      const container = document.getElementById("filter-buttons");
+      container.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (cat === currentCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentCategory = cat;
+          renderFilters();
+          renderPrograms();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderPrograms() {
+      const query = document.getElementById("search-box").value.trim().toLowerCase();
+      const grid = document.getElementById("programs-grid");
+      grid.innerHTML = "";
+
+      const filtered = PROGRAMS.filter(p => {
+        const matchCat = currentCategory === "الكل" || p.category === currentCategory;
+        const matchText = p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="text-align:center; color:var(--text-muted); grid-column:1/-1;">لا توجد برامج مطابقة لبحثك حالياً.</p>`;
+        return;
+      }
+
+      filtered.forEach(prog => {
+        const featuresHtml = (prog.features || []).map(f => `<div>✓ ${f}</div>`).join("");
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
           <div>
-            <span class="badge">${prog.version}</span>
+            <div class="card-top">
+              <span class="badge">${prog.version}</span>
+              <span class="sales-tag">تم الشراء: ${prog.salesCount} مرة</span>
+            </div>
             <h2>${prog.name}</h2>
             <p class="desc">${prog.description}</p>
+            <div class="features-list">${featuresHtml}</div>
+            <div class="meta-row">
+              <span>التصنيف: ${prog.category}</span>
+              <span>الحجم: ${prog.size}</span>
+            </div>
           </div>
           <div>
             <div class="price-box">
               <span>السعر</span>
               <span class="price">${prog.price}</span>
             </div>
-            <a class="btn" href="${prog.payUrl}" target="_blank" rel="noopener">
-              شراء وتحميل فوري (USDT / Binance)
-            </a>
+            <button class="btn" onclick="handleBuy('${prog.id}')">
+              شراء الآن (Binance / USDT)
+            </button>
           </div>
-        </div>
-      `;
-    });
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleBuy(progId) {
+      const prog = PROGRAMS.find(p => p.id === progId);
+      if (!prog) return;
+
+      // إذا كان هناك رابط دفع آلي مربوط ببوابة الدفع، يفتحه مباشرة
+      if (prog.autoPayUrl && prog.autoPayUrl.trim() !== "") {
+        window.open(prog.autoPayUrl, "_blank", "noopener");
+        return;
+      }
+
+      // وإلا يفتح نافذة الدفع المباشر عبر محفظتك في باينانس
+      document.getElementById("modal-prog-name").textContent = "شراء: " + prog.name;
+      document.getElementById("modal-prog-price").textContent = prog.price;
+      const msg = encodeURIComponent(`مرحباً، قمت بتحويل مبلغ ${prog.price} لشراء برنامج (${prog.name}) عبر باينانس.`);
+      document.getElementById("modal-confirm-link").href = STORE_CONFIG.proofContactPrefix + msg;
+      document.getElementById("buy-modal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("buy-modal").style.display = "none";
+    }
+
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "تم النسخ ✓";
+        setTimeout(() => btn.textContent = old, 1800);
+      });
+    }
+
+    document.getElementById("search-box").addEventListener("input", renderPrograms);
+
+    // تشغيل المتجر
+    applyTheme();
+    initHeaderAndWallet();
+    renderFilters();
+    renderPrograms();
+    loadVisitorCounter();
   </script>
 </body>
 </html>
