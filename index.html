@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر البرامج الرقمية</title>
+  <style>
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: #0ea5e9;
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: 24px; }
+    p.desc { color: #cbd5e1; line-height: 1.7; margin: 0 0 20px; }
+    .features {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      color: #e2e8f0;
+      line-height: 1.8;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-top: 8px;
+      border-top: 1px solid #334155;
+    }
+    .price { font-size: 26px; font-weight: bold; color: #38bdf8; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: bold;
+    }
+    .btn:hover { background: #15803d; }
+    .note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">إصدار 1.0 • تسليم رقمي</span>
+    <h1>اسم البرنامج هنا</h1>
+    <p class="desc">
+      اكتب هنا وصفاً مختصراً وواضحاً لبرنامجك وما يقدمه للمستخدم وأنظمة التشغيل التي يعمل عليها.
+    </p>
+    <div class="features">
+      • ميزة أساسية أولى للبرنامج<br />
+      • ميزة أساسية ثانية للبرنامج<br />
+      • ملف جاهز للتحميل بعد إتمام الدفع
+    </div>
+    <div class="price-row">
+      <span>السعر</span>
+      <span class="price">15 USDT</span>
+    </div>
+    <a class="btn" href="https://example.com/pay" target="_blank" rel="noopener">
+      شراء عبر باينانس / USDT
+    </a>
+    <div class="note">
+      بعد إتمام الدفع، ستصلك تعليمات التحميل أو مفتاح التفعيل.
+    </div>
+  </div>
+</body>
+</html>
